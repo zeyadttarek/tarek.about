@@ -26,14 +26,23 @@
   function renderTestimonials(lang) {
     const track = document.getElementById('marquee-track');
     if (!track) return;
-    const items = [...(testimonials[lang] || testimonials.en), ...(testimonials[lang] || testimonials.en)];
-    track.innerHTML = items.map((item) => `
+
+    const items = testimonials[lang] || testimonials.en;
+    const repeatedItems = [...items, ...items];
+    track.innerHTML = repeatedItems.map((item) => `
       <blockquote>
         <span class="quote-text">${item.quote}</span>
         <cite>${item.author}</cite>
       </blockquote>
     `).join('');
-    track.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+    const isRtl = lang === 'ar';
+    track.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+    track.setAttribute('data-dir', isRtl ? 'rtl' : 'ltr');
+
+    track.style.animation = 'none';
+    track.offsetHeight;
+    track.style.animation = '';
   }
 
   // ---------- i18n ----------
